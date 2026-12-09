@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG PDF Chat – From Scratch</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📄 Chat with your PDF</h1>
+      <p class="subtitle">Retrieval-Augmented Generation built from scratch with Flask</p>
+    </header>
+
+    <!-- Upload Section -->
+    <section class="card upload-card">
+      <h2>1. Upload a PDF</h2>
+      <div class="upload-area" id="dropZone">
+        <input type="file" id="fileInput" accept=".pdf" hidden />
+        <p>Drag & drop a PDF here or <button type="button" id="browseBtn" class="link-btn">browse</button></p>
+        <p class="hint">Max 25 MB · Text-based PDFs work best</p>
+      </div>
+      <div id="uploadStatus" class="status"></div>
+    </section>
+
+    <!-- Chat Section -->
+    <section class="card chat-card">
+      <h2>2. Ask Questions</h2>
+      <div id="chatWindow" class="chat-window">
+        <div class="message bot">
+          Upload a PDF first, then ask any question about its content.
+        </div>
+      </div>
+      <form id="askForm" class="ask-form">
+        <input
+          type="text"
+          id="questionInput"
+          placeholder="e.g. What is the main conclusion of this paper?"
+          autocomplete="off"
+          disabled
+        />
+        <button type="submit" id="askBtn" disabled>Ask</button>
+      </form>
+    </section>
+
+    <footer>
+      <p>Built from scratch · Embeddings: all-MiniLM-L6-v2 · Vector search: NumPy · LLM: Groq or Ollama</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
